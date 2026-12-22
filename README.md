@@ -1,121 +1,166 @@
-# School Financial Performance Analysis
-### Kagoma Ridge Secondary School | 2025–2026
+# School Financial Performance Analysis – Kagoma Ridge Secondary School
 
 ## Project Overview
 
-This project analyses school fee billing, collections and outstanding balances across six academic terms covering 2025 and 2026.
+This project analyses school financial records for Kagoma Ridge Secondary School across six academic terms covering 2025 and 2026.
 
-The objective was to transform raw financial records into meaningful insights that can support school financial management and decision-making.
+The objective was to evaluate fee collection performance, identify outstanding balances, examine payment trends, and provide insights that can support better financial planning and decision-making.
 
-The project demonstrates an end-to-end data analytics workflow using Microsoft Excel, SQL and Power BI.
+The project demonstrates practical data analytics skills using Microsoft Excel, SQL, and Power BI.
 
-## Business Questions
+## Business Problem
 
-- What is the total amount of fees billed and collected?
-- How much money remains outstanding?
-- How does collection performance change across academic years and terms?
+School management needs reliable financial information to understand how much school fees are billed, how much is collected, and how much remains outstanding.
+
+The analysis addresses questions such as:
+
+- What is the overall fee collection performance?
+- How has financial performance changed between 2025 and 2026?
+- Which academic terms recorded the highest and lowest collection rates?
 - Which classes have the highest outstanding balances?
 - Which payment methods contribute most to fee collections?
-- How does collection performance compare between boarding and day students?
+- How does fee collection differ between boarding and day students?
+- How do scholarship levels relate to financial performance?
 
-## Tools and Technologies
+## Dataset Description
 
-- **Microsoft Excel:** Data cleaning, preparation, formulas and analysis.
-- **SQLite / DB Browser for SQLite:** Database development and SQL analysis.
-- **Microsoft Power BI:** Data modelling, DAX measures, interactive visualisations and dashboard development.
-
-## Dataset
-
-The original Excel workbook contained two sheets:
+The original Excel workbook contained two worksheets:
 
 - Messy Data
 - Fee Structure
 
-The cleaned dataset contained 6,993 records and 19 columns.
+The original Messy Data worksheet contained 7,038 records.
 
-Data preparation included:
-- Standardising text fields.
-- Retrieving fee structures using XLOOKUP.
+After data cleaning and preparation, the final dataset contained:
+
+- **6,993 records**
+- **19 columns**
+- **6 academic terms**
+- **2 academic years: 2025 and 2026**
+
+Each record represents one student's fee information for one academic term.
+
+The dataset used for this project contains demonstration data.
+
+## Data Cleaning and Preparation – Excel
+
+Microsoft Excel was used to clean and prepare the dataset.
+
+Key activities included:
+
+- Standardising text using TRIM and PROPER.
+- Correcting inconsistent data entries.
+- Using XLOOKUP to retrieve the applicable fee structure.
 - Calculating outstanding balances.
-- Creating fee payment status categories.
-- Checking duplicate records and data consistency.
-- Investigating missing payment dates.
+- Assigning fee payment statuses.
+- Checking for duplicate records and missing values.
+- Creating summary tables for analysis.
 
-**Privacy note:** Student-level and guardian contact information is not included in this public repository.
+The original workbook was extended with additional worksheets for cleaned data and analysis.
 
-## Key Performance Indicators
+## Database Development and SQL Analysis
 
-| Metric | Result |
-|---|---:|
-| Total Fees Billed | UGX 6,394,447,500 |
-| Total Fees Collected | UGX 5,443,817,365 |
-| Outstanding Balance | UGX 950,630,135 |
-| Collection Rate | 85.13% |
-| Total Student-Term Records | 6,993 |
+The cleaned dataset was imported into SQLite using DB Browser for SQLite.
 
-## Key Findings
+SQL was used to create an analysis-ready table and perform financial analysis.
 
-1. The overall fee collection rate was 85.13%.
-2. Collection performance improved from 84.02% in 2025 to 86.24% in 2026.
-3. Senior Three (S3) had the highest outstanding balance at UGX 175,597,570.
-4. Senior Five (S5) had the highest outstanding rate at 15.86%.
-5. Bank transfers and mobile money together accounted for 76.34% of total collections.
-6. Day students recorded a higher collection rate (85.88%) than boarding students (84.78%).
+The SQL analysis covered:
+
+1. Overall financial performance.
+2. Annual financial performance.
+3. Termly financial performance.
+4. Payment method analysis.
+5. Outstanding fees by class.
+6. Scholarship analysis.
+7. Boarding versus day student analysis.
+8. Payment category analysis.
+
+The SQL scripts are included in this repository.
 
 ## Power BI Dashboard
 
-The interactive dashboard presents:
+Microsoft Power BI was used to build an interactive financial performance dashboard.
 
-- Total fees billed.
-- Total fees collected.
-- Outstanding balances.
-- Fee collection rate.
-- Student-term records.
-- Annual and termly financial performance.
+### Key Performance Indicators
+
+- Total Fees Billed: UGX 6,394,447,500
+- Total Fees Collected: UGX 5,443,817,365
+- Outstanding Balance: UGX 950,630,135
+- Collection Rate: 85.13%
+- Total Records: 6,993
+- Student Enrolment: 1,200
+
+### Dashboard Visualisations
+
+The dashboard includes:
+
+- Annual financial performance.
+- Termly fee collection rate.
 - Outstanding fees by class.
-- Collections by payment method.
-- Boarding versus day collection performance.
-- Scholarship-level analysis.
+- Fee collections by payment method.
+- Fee collection rate: boarding versus day.
+- Outstanding fees by scholarship level.
 
-Interactive filters allow users to explore performance by academic year, term, class and boarding status.
+### Interactive Filters
+
+Users can filter the dashboard by:
+
+- Academic Year
+- Academic Term
+- Class
+- Boarding Status
+
+## Key Findings
+
+1. The overall fee collection rate was **85.13%**, leaving an outstanding balance of UGX 950,630,135.
+
+2. The collection rate improved from **84.02% in 2025 to 86.24% in 2026**.
+
+3. The highest termly collection rate was recorded in 2026 Term 3 at **86.85%**.
+
+4. S3 recorded the highest outstanding balance at UGX 175,597,570.
+
+5. Bank transfers contributed the largest share of total collections at **30.34%**.
+
+6. Day students recorded a higher collection rate of **85.88%**, compared with **84.78%** for boarding students.
+
+7. Records with 100% scholarships had no billed fees or outstanding balances.
 
 ## Recommendations
 
 - Strengthen follow-up procedures for outstanding fee balances.
-- Investigate the causes of higher outstanding balances in S3 and S5.
-- Monitor boarding fee collection performance.
-- Review collection performance every academic term.
-- Continue supporting widely used digital payment channels.
+- Prioritise monitoring of classes with high outstanding balances.
+- Continue improving digital payment options.
+- Monitor boarding student fee collection closely.
+- Maintain regular financial performance reviews each academic term.
+- Use the dashboard to support evidence-based financial decisions.
 
-## Project Structure
+## Tools and Technologies
 
-```text
-kagoma-ridge-school-financial-analysis/
-│
-├── Excel/
-├── SQL/
-├── PowerBI/
-├── Documentation/
-├── Images/
-└── README.md
-```
+- Microsoft Excel – Data cleaning and preliminary analysis.
+- SQLite – Database development and SQL analysis.
+- DB Browser for SQLite – Database management.
+- Microsoft Power BI – Data visualisation and dashboard development.
+- GitHub – Project documentation and portfolio publication.
 
 ## Skills Demonstrated
 
-- Data cleaning and preparation
-- Excel formulas and data validation
-- Relational database concepts
-- SQL queries and aggregations
-- Financial data analysis
-- Power BI dashboard development
-- Data visualisation
-- Business insights and recommendations
-- Analytical communication
+- Data cleaning and preparation.
+- Data validation.
+- Spreadsheet formulas and lookups.
+- Database creation and management.
+- SQL querying and aggregation.
+- Financial data analysis.
+- Data visualisation.
+- Dashboard development.
+- Business insights and recommendations.
+- Project documentation.
 
 ## Conclusion
 
-This project demonstrates the ability to take raw financial records through data preparation, database development, SQL analysis and interactive dashboard reporting.
+This project demonstrates an end-to-end data analytics workflow, from raw data preparation to database analysis, interactive dashboard development, and communicating business insights.
 
-It showcases practical data analytics skills and the ability to translate financial data into information that supports management decisions.
+It highlights how data analytics can help educational institutions monitor fee collection performance, identify financial gaps, and make informed management decisions.
 
-**Tools:** Microsoft Excel | SQLite | SQL | Microsoft Power BI
+**Project:** School Financial Performance Analysis – Kagoma Ridge Secondary School  
+**Period Analysed:** 2025–2026
